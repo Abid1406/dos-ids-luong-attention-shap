@@ -105,9 +105,16 @@ with tab1:
             col1.metric("Total Flows", len(results))
             col2.metric("Benign", len(results) - attack_count)
             col3.metric("Attacks Detected", int(attack_count))
+	    def highlight_attacks(row):
+    		if row["Prediction"] != "Benign":
+        		return ["background-color: rgba(239, 68, 68, 0.25); color: #fca5a5;"] * len(row)
+    		return ["background-color: rgba(16, 185, 129, 0.15); color: #6ee7b7;"] * len(row)
 
-            st.dataframe(results.head(100), use_container_width=True)
+	    styled_df = results.head(100).style.apply(highlight_attacks, axis=1)
+	    st.dataframe(styled_df, use_container_width=True)
 
+            
+	
             csv_out = results.to_csv(index=False).encode("utf-8")
             st.download_button(
                 "Download Predictions CSV",
@@ -116,7 +123,7 @@ with tab1:
                 mime="text/csv",
             )
 
-with tab2:
+with tab2:z
     st.subheader("Confusion Matrix")
     st.image("artifacts/confusion_matrix.png", use_container_width=True)
 
