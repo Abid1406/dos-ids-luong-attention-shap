@@ -110,7 +110,7 @@ with tab1:
                     return ["background-color: rgba(239, 68, 68, 0.25); color: #fca5a5;"] * len(row)
                 return ["background-color: rgba(16, 185, 129, 0.15); color: #6ee7b7;"] * len(row)
 
-            styled_df = results.head(100).style.apply(highlight_attacks, axis=1)
+            styled_df = results.head(100).style.apply(highlight_attacks, axis=1).format({"Confidence (%)": "{:.2f}"})
             st.dataframe(styled_df, use_container_width=True)
 
             
