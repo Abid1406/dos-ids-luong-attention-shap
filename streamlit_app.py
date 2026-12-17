@@ -7,6 +7,25 @@ import torch
 import torch.nn as nn
 
 st.set_page_config(page_title="DoS Intrusion Detection System", layout="wide")
+st.markdown(
+    """
+    <style>
+    /* Gradient background */
+    .stApp {
+        background: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #0f172a 100%);
+        color: #f1f5f9;
+    }
+    /* Styled metric cards */
+    [data-testid="stMetric"] {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        padding: 15px 20px;
+        border-radius: 12px;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 
 class LuongAttentionDoSIDS(nn.Module):
